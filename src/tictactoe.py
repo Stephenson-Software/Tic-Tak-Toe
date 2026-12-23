@@ -6,6 +6,8 @@ import pygame
 import random
 from preponderous.graphik import Graphik
 
+import arcade
+
 
 def runningInBrowser():
     # pygbag runs the game under CPython compiled to WebAssembly
@@ -234,6 +236,8 @@ class TicTacToe:
             await self.computerTurn()  
 
     async def computerTurn(self):
+        # every one of the player's moves comes through here
+        arcade.reached("first-move")
         await self.checkForWinCondition()
         
         if self.moves != 9:
@@ -356,6 +360,8 @@ class TicTacToe:
         await self.titleScreen()
 
     async def playerWin(self):
+        arcade.reached("first-game")
+        arcade.reached("first-win")
         await self.pause(1)
         self.discardPressesMadeDuringThePause()
 
@@ -371,6 +377,7 @@ class TicTacToe:
             await self.endFrame(pressPos)
         
     async def computerWin(self):
+        arcade.reached("first-game")
         await self.pause(1)
         self.discardPressesMadeDuringThePause()
 
@@ -386,6 +393,7 @@ class TicTacToe:
             await self.endFrame(pressPos)
                 
     async def tie(self):
+        arcade.reached("first-game")
         await self.pause(1)
         self.discardPressesMadeDuringThePause()
 

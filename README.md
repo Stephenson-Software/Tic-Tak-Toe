@@ -9,7 +9,7 @@ This game allows you to play Tic Tac Toe against the computer.
 <sub>The 3D window, rendered by `python3 tools/strata_snapshot.py` (the board screen mid-game).</sub>
 
 ## Play in your browser
-The game is also built for the browser with [pygbag](https://pygame-web.github.io) and served at https://tic-tak-toe.play.danielstephenson.dev, alongside the other games at https://danielstephenson.dev/play. Nothing needs to be installed: the page loads Python and pygame compiled to WebAssembly, then asks for a click or tap to start. The board and buttons work with a mouse or a tap on a phone. There is no Quit button in the browser build (closing the tab is how to leave).
+The game is also built for the browser with [pygbag](https://pygame-web.github.io) and served at https://tic-tak-toe.play.danielstephenson.dev, alongside the other games at https://danielstephenson.dev/play. Nothing needs to be installed: the page loads Python and pygame compiled to WebAssembly, then asks for a click or tap to start. The board and buttons work with a mouse or a tap on a phone. There is no Quit button in the browser build (closing the tab is how to leave). On arcade, the page is also told how far a player got, as an `arcade:reached` event that arcade counts without saying who: `first-move`, `first-game` and `first-win`.
 
 To build and serve it locally:
 ```
